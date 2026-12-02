@@ -7,11 +7,11 @@ export default function Header() {
                 VelaSupports
             </Link>
             <nav className="flex items-center gap-3">
-                <Link href="/login" className="rounded-md border-2 border-secondary px-4 py-2 font-semibold text-secondary transition hover:bg-tertiary hover:text-secondary"
+                <Link href="/login" className="rounded-full border-2 border-secondary px-4 py-2 font-semibold text-secondary transition hover:bg-tertiary hover:text-secondary"
                 >
                     Log In
                 </Link>
-                <Link href="/signup" className="rounded-md bg-secondary px-4 py-2 font-semibold text-tertiary transition hover:opacity-90"
+                <Link href="/signup" className="rounded-full bg-secondary px-4 py-2 font-semibold text-tertiary transition hover:opacity-90"
                 >
                     Sign Up
                 </Link>

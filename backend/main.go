@@ -11,8 +11,9 @@ import (
 )
 
 type Category struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID       string  `json:"id"`
+	ParentID *string `json:"parent_id"`
+	Name     string  `json:"name"`
 }
 
 func main() {
@@ -25,7 +26,7 @@ func main() {
 	http.HandleFunc("/api/categories", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "http://localhost:5173")
 
-		rows, err := pool.Query(r.Context(), "SELECT id::text, name FROM categories ORDER BY name")
+		rows, err := pool.Query(r.Context(), "SELECT id::text, parent_id::text, name FROM categories ORDER BY name")
 		if err != nil {
 			http.Error(w, "db error", http.StatusInternalServerError)
 			return
@@ -35,7 +36,7 @@ func main() {
 		cats := []Category{}
 		for rows.Next() {
 			var c Category
-			if err := rows.Scan(&c.ID, &c.Name); err != nil {
+			if err := rows.Scan(&c.ID, &c.ParentID, &c.Name); err != nil {
 				http.Error(w, "db error", http.StatusInternalServerError)
 				return
 			}
